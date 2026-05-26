@@ -2,42 +2,66 @@ import { useState, useEffect, useRef } from "react";
 
 const pillars = [
   {
-    icon: "ti-world",
-    title: "Bilingual first",
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+      </svg>
+    ),
+    title: "Bilingual First",
     desc: "Every course engineered simultaneously in English and Spanish.",
-    detail:
-      "Breaking language barriers systematically across the pest management industry. No learner is left behind due to linguistic limitations.",
+    detail: "Breaking language barriers systematically. No learner is left behind due to linguistic limitations — our dual-language model is built into every module from day one.",
+    red: false,
   },
   {
-    icon: "ti-certificate",
-    title: "Career-focused",
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+      </svg>
+    ),
+    title: "Career-Focused",
     desc: "Curriculum built for passing state licensing exams.",
-    detail:
-      "Gain highly specialized field mastery aligned with the exact competencies your state licensing board tests. Practical, targeted, effective.",
+    detail: "Gain highly specialized field mastery aligned with the exact competencies your state licensing board tests. Practical, targeted, effective.",
+    red: false,
   },
   {
-    icon: "ti-clipboard-check",
-    title: "Compliance driven",
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+      </svg>
+    ),
+    title: "Compliance Driven",
     desc: "State-integrated automated compliance tracking.",
-    detail:
-      "Protect your professional credentials over full career cycles. Automated alerts and renewal tracking keep you ahead of deadlines — automatically.",
+    detail: "Protect your professional credentials over full career cycles. Automated alerts and renewal tracking keep you ahead of deadlines — automatically.",
+    red: true,
   },
   {
-    icon: "ti-device-mobile",
-    title: "Next-gen platform",
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+      </svg>
+    ),
+    title: "Next-Gen Platform",
     desc: "Cloud-native, mobile-first learning environment.",
-    detail:
-      "A responsive modern cloud environment delivers lightning-fast learning modules straight to your device — wherever the job takes you.",
+    detail: "A responsive modern cloud environment delivers lightning-fast learning modules straight to your device — wherever the job takes you.",
+    red: true,
   },
 ];
 
-const stats = [
-  { target: 120, suffix: "+", label: "Courses available" },
-  { target: 50, suffix: "+", label: "States covered" },
-  { target: 2, suffix: "", label: "Languages supported" },
+const progressData = [
+  { label: "General Pest Control", val: 95, red: false },
+  { label: "Fumigation & Gas", val: 80, red: false },
+  { label: "Structural Termites", val: 88, red: true },
+  { label: "Regulatory Compliance", val: 92, red: false },
+  { label: "Bilingual Delivery", val: 100, red: true },
 ];
 
-function useCountUp(target, duration = 1200, start = false) {
+const statsConfig = [
+  { target: 120, suffix: "+", label: "Courses Available" },
+  { target: 50, suffix: "+", label: "States Covered" },
+  { target: 2, suffix: "", label: "Languages" },
+];
+
+function useCountUp(target, duration = 1100, start = false) {
   const [value, setValue] = useState(0);
   useEffect(() => {
     if (!start) return;
@@ -45,7 +69,8 @@ function useCountUp(target, duration = 1200, start = false) {
     const step = (timestamp) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
-      setValue(Math.floor(progress * target));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * target));
       if (progress < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -54,71 +79,79 @@ function useCountUp(target, duration = 1200, start = false) {
 }
 
 function StatCard({ target, suffix, label, animate }) {
-  const value = useCountUp(target, 1000, animate);
+  const value = useCountUp(target, 1100, animate);
   return (
-    <div className="bg-slate-900/50 rounded-xl p-4 text-center">
-      <div className="font-['Outfit'] text-3xl font-extrabold text-white">
+    <div className="group bg-white border border-slate-200 rounded-xl p-5 text-center transition-all duration-300 hover:border-sky-500/30 shadow-[0_2px_8px_rgba(15,23,42,0.01)] hover:shadow-md">
+      <span className="text-3xl font-bold text-slate-900 block tracking-tight">
         {value}
-        {suffix}
+        <span className="text-sky-600 ml-0.5">{suffix}</span>
+      </span>
+      <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1">{label}</div>
+    </div>
+  );
+}
+
+function PillarPanel({ pillar }) {
+  return (
+    <div
+      className={`rounded-2xl p-6 border transition-all duration-300 relative overflow-hidden bg-white shadow-sm
+        ${pillar.red ? "border-red-200" : "border-slate-200"}`}
+    >
+      <div
+        className={`absolute top-0 left-0 right-0 h-[3px] ${
+          pillar.red
+            ? "bg-gradient-to-r from-red-500 via-red-400 to-transparent"
+            : "bg-gradient-to-r from-sky-500 via-sky-400 to-transparent"
+        }`}
+      />
+      <div className="flex items-center gap-3 mb-4">
+        <div
+          className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+            pillar.red
+              ? "bg-red-50 border-red-100 text-red-600"
+              : "bg-sky-50 border-sky-100 text-sky-600"
+          }`}
+        >
+          {pillar.icon}
+        </div>
+        <div className="text-lg font-bold text-slate-900 tracking-tight">{pillar.title}</div>
       </div>
-      <div className="font-['Outfit'] text-[11px] text-slate-500 uppercase tracking-wider mt-1">
-        {label}
+      <p className="text-sm text-slate-600 font-medium leading-relaxed mb-4">{pillar.desc}</p>
+      <div className="border-t border-slate-100 pt-4">
+        <p className="text-sm text-slate-500 font-normal leading-relaxed">{pillar.detail}</p>
       </div>
     </div>
   );
 }
 
-function PillarCard({ pillar, isActive, onClick }) {
+function ProgressBar({ label, val, red, animate, delay }) {
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    if (!animate) return;
+    const t = setTimeout(() => setWidth(val), delay);
+    return () => clearTimeout(t);
+  }, [animate, val, delay]);
   return (
-    <div
-      onClick={onClick}
-      className={`bg-slate-900/40 border rounded-2xl p-5 cursor-pointer transition-all duration-300 overflow-hidden group ${
-        isActive
-          ? "border-slate-600 bg-slate-900/70"
-          : "border-slate-800/80 hover:border-slate-700"
-      }`}
-    >
-      <div
-        className={`w-9 h-9 rounded-xl border flex items-center justify-center mb-4 transition-all duration-300 text-lg ${
-          isActive
-            ? "bg-[#38BDF8]/10 border-[#38BDF8]/40 text-[#38BDF8]"
-            : "bg-slate-950/80 border-slate-800 text-slate-400 group-hover:bg-slate-800"
-        }`}
-      >
-        <i className={`ti ${pillar.icon}`} aria-hidden="true" />
+    <div className="flex items-center gap-4">
+      <div className="text-xs text-slate-600 font-semibold w-36 flex-shrink-0">{label}</div>
+      <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+        <div
+          className={`h-full rounded-full transition-all duration-[1200ms] ease-out ${
+            red ? "bg-gradient-to-r from-red-500 to-rose-400" : "bg-gradient-to-r from-sky-500 to-cyan-400"
+          }`}
+          style={{ width: `${width}%` }}
+        />
       </div>
-
-      <h3
-        className={`font-['Outfit'] font-bold text-[13px] mb-1 transition-colors duration-300 ${
-          isActive ? "text-[#38BDF8]" : "text-white group-hover:text-slate-200"
-        }`}
-      >
-        {pillar.title}
-      </h3>
-
-      <p className="font-['Outfit'] text-slate-400 text-[12px] leading-relaxed">
-        {pillar.desc}
-      </p>
-
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isActive ? "max-h-40 opacity-100 mt-3" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="border-t border-slate-700/60 pt-3">
-          <p className="font-['Outfit'] text-slate-400 text-[12px] leading-relaxed">
-            {pillar.detail}
-          </p>
-        </div>
-      </div>
+      <div className="text-xs font-bold text-slate-400 w-8 text-right font-mono">{val}%</div>
     </div>
   );
 }
 
 export default function About() {
-  const [activePillar, setActivePillar] = useState(null);
-  const [selectedLang, setSelectedLang] = useState("en");
+  const [activeTab, setActiveTab] = useState(0);
   const [animateStats, setAnimateStats] = useState(false);
+  const [animateBars, setAnimateBars] = useState(false);
+  const [panelKey, setPanelKey] = useState(0);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -126,139 +159,163 @@ export default function About() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setAnimateStats(true);
+          setAnimateBars(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
-  const handlePillarClick = (idx) => {
-    setActivePillar((prev) => (prev === idx ? null : idx));
+  const handleTabClick = (idx) => {
+    setActiveTab(idx);
+    setPanelKey((k) => k + 1);
   };
 
   return (
-    <section
-      id="about"
-      ref={sectionRef}
-      className="bg-[#0A1428] text-slate-100 py-24 relative overflow-hidden"
-    >
-      {/* Ambient top separator */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/20 to-transparent" />
+    <>
+      <section
+        id="about"
+        ref={sectionRef}
+        className="relative bg-slate-50 text-slate-800 py-24 overflow-hidden font-sans"
+      >
+        {/* Fine Architectural Layout Grid Lines */}
+        <div className="absolute inset-0 opacity-[0.015] bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:3rem_3rem]" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        {/* Soft atmospheric glow elements */}
+        <div
+          className="absolute pointer-events-none mix-blend-multiply"
+          style={{
+            width: 600, height: 600, borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 75%)",
+            top: -150, right: -150,
+          }}
+        />
+        <div
+          className="absolute pointer-events-none mix-blend-multiply"
+          style={{
+            width: 500, height: 500, borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(239,68,68,0.03) 0%, transparent 75%)",
+            bottom: -100, left: -150,
+          }}
+        />
 
-        {/* Mission badge */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-full px-4 py-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
-            <span className="font-['Outfit'] text-[#38BDF8] text-[11px] font-bold uppercase tracking-widest">
-              Our Mission
-            </span>
-          </div>
-        </div>
+        <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
 
-        {/* Main two-column grid */}
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-start mb-16">
-
-          {/* Left: Editorial */}
-          <div className="space-y-5">
-            <h2 className="font-['Outfit'] font-extrabold text-4xl sm:text-5xl text-white tracking-tight leading-[1.2]">
-              Built for the next <br />
-              <span className="bg-gradient-to-r from-[#EF4444] to-[#ff6b6b] bg-clip-text text-transparent">
-                generation
-              </span>{" "}
-              of pros
-            </h2>
-
-            <p className="font-['Outfit'] text-slate-300 text-base leading-relaxed">
-              The Pest Academy bridges a critical gap — delivering world-class,
-              multilingual commercial education to ambitious field management
-              operators.
-            </p>
-
-            <p className="font-['Outfit'] text-slate-400 text-sm leading-relaxed">
-              Technical or linguistic barriers shouldn't limit commercial
-              potential. Whether you're pursuing your first licensing course or
-              managing corporate compliance, our platform is your long-term
-              growth partner.
-            </p>
-
-            {/* Vision quote */}
-            <div className="border-l-2 border-[#EF4444] bg-slate-900/40 backdrop-blur-sm rounded-r-2xl pl-5 pr-4 py-4 mt-4 border-t border-b border-r border-slate-800/60">
-              <p className="font-['Outfit'] text-slate-200 font-semibold italic text-sm leading-relaxed">
-                "To build the ultimate centralized multilingual resource where
-                education, testing verification, and industry updates converge
-                seamlessly."
-              </p>
-              <p className="font-['Outfit'] text-[#38BDF8] text-[11px] font-bold uppercase tracking-wider mt-3">
-                — The Pest Academy Core Directive
-              </p>
+          {/* Contextual Badge */}
+          <div className="mb-5">
+            <div className="inline-flex items-center gap-2 bg-white border border-slate-200 shadow-[0_2px_6px_rgba(0,0,0,0.01)] rounded-full px-3.5 py-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+              <span className="text-slate-500 text-[10px] font-bold uppercase tracking-wider">
+                Our Foundational Mission
+              </span>
             </div>
           </div>
 
-          {/* Right: Pillar grid */}
-          <div className="grid grid-cols-2 gap-3">
-            {pillars.map((pillar, idx) => (
-              <PillarCard
-                key={pillar.title}
-                pillar={pillar}
-                isActive={activePillar === idx}
-                onClick={() => handlePillarClick(idx)}
-              />
+          {/* Primary Section Typography */}
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+            Built for the <span className="text-red-500">next generation</span>
+            <br />
+            of commercial <span className="text-sky-600">field operators</span>
+          </h2>
+
+          <p className="text-slate-500 text-base leading-relaxed font-normal max-w-2xl mb-12">
+            The Pest Academy bridges structural industry knowledge gaps — delivering elite, bilingual commercial safety and scientific management methodologies to scaling operations across all 50 states.
+          </p>
+
+          {/* High Impact Analytics Cards */}
+          {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12 max-w-2xl">
+            {statsConfig.map((s) => (
+              <StatCard key={s.label} {...s} animate={animateStats} />
             ))}
-          </div>
-        </div>
+          </div> */}
 
-        {/* Language architecture banner */}
-        <div className="bg-slate-900/30 backdrop-blur-sm border border-slate-800/80 rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="text-center sm:text-left space-y-1">
-            <h3 className="font-['Outfit'] font-extrabold text-xl text-white tracking-tight">
-              Synchronous Language Architecture
-            </h3>
-            <p className="font-['Outfit'] text-slate-400 text-sm max-w-lg leading-relaxed">
-              Switch instantly between English and Spanish. All notes, audio
-              files, and exam logs support dual-language native pathways.
-            </p>
-          </div>
+          <div className="h-px bg-slate-200 mb-12" />
 
-          <div className="flex gap-3 flex-shrink-0">
-            {[
-              { code: "EN", label: "English", key: "en", accent: "#38BDF8" },
-              { code: "ES", label: "Español", key: "es", accent: "#EF4444" },
-            ].map(({ code, label, key, accent }) => (
-              <button
-                key={key}
-                onClick={() => setSelectedLang(key)}
-                className="bg-slate-950/60 backdrop-blur-md border rounded-2xl px-6 py-3 text-center min-w-[80px] transition-all duration-300 cursor-pointer"
-                style={{
-                  borderColor:
-                    selectedLang === key ? accent : "rgb(51 65 85 / 0.8)",
-                  boxShadow:
-                    selectedLang === key
-                      ? `0 0 16px ${accent}22`
-                      : "none",
-                }}
+          {/* Double Column Control Grid Layout */}
+          <div className="grid md:grid-cols-2 gap-12 items-start">
+
+            {/* Left Module Controls and Navigation */}
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-4">
+                Core Ecosystem Platforms
+              </div>
+              
+              <div className="flex flex-wrap gap-2 mb-6">
+                {pillars.map((p, i) => (
+                  <button
+                    key={p.title}
+                    onClick={() => handleTabClick(i)}
+                    className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer shadow-sm
+                      ${activeTab === i
+                        ? p.red
+                          ? "bg-red-50 border-red-200 text-red-700"
+                          : "bg-sky-50 border-sky-200 text-sky-700"
+                        : "bg-white border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      }`}
+                  >
+                    <span className={activeTab === i ? (p.red ? "text-red-600" : "text-sky-600") : "text-slate-400"}>
+                      {p.icon}
+                    </span>
+                    {p.title}
+                  </button>
+                ))}
+              </div>
+
+              {/* Mounted Selection Component Viewport */}
+              <div
+                key={panelKey}
+                style={{ animation: "fadeInUp 0.3c ease forwards" }}
+                className="animate-[fadeInUp_0.4s_ease-out_forwards]"
               >
-                <div
-                  className="font-['Outfit'] font-extrabold text-xl transition-colors duration-300"
-                  style={{
-                    color: selectedLang === key ? accent : "white",
-                  }}
-                >
-                  {code}
+                <PillarPanel pillar={pillars[activeTab]} />
+              </div>
+            </div>
+
+            {/* Right Side Program Visualizations */}
+            <div className="flex flex-col gap-8 h-full justify-between">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-4">
+                  Curriculum Depth Breakdown
                 </div>
-                <div className="font-['Outfit'] text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">
-                  {label}
+                
+                <div className="flex flex-col gap-4 bg-white border border-slate-200 p-6 rounded-2xl shadow-[0_2px_12px_rgba(15,23,42,0.01)]">
+                  {progressData.map((d, i) => (
+                    <ProgressBar
+                      key={d.label}
+                      {...d}
+                      animate={animateBars}
+                      delay={i * 120}
+                    />
+                  ))}
                 </div>
-              </button>
-            ))}
+              </div>
+
+              {/* Core Corporate Directive Anchor */}
+              <div className="border-l-4 border-red-500 bg-white rounded-r-2xl pl-6 pr-5 py-5 border border-slate-200 shadow-sm">
+                <p className="text-slate-600 font-medium italic text-sm leading-relaxed">
+                  "To design the modern centralized framework where academic safety metrics, state testing credentials, and multilingual accessibility strategies coordinate seamlessly."
+                </p>
+                <span className="text-sky-600 text-[10px] font-bold uppercase tracking-wider mt-3.5 block">
+                  — The Pest Academy Core Executive Strategy
+                </span>
+              </div>
+            </div>
+
           </div>
+          
         </div>
 
-      </div>
-    </section>
+        {/* Local Micro-Animation View Frame Controllers */}
+        <style>{`
+          @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+          }
+        `}</style>
+      </section>
+    </>
   );
 }

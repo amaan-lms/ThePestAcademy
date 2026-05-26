@@ -1,27 +1,105 @@
-import { useState, useEffect, useRef } from "react";
-import logo from "../assets/logo.png";
+import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import logo from "../assets/logobg.png";
 
 const links = ["Home", "Services", "About", "Contact"];
 
+/* ─── Sliding pill indicator for desktop nav ─── */
+function NavIndicator({ activeId }) {
+  const [style, setStyle] = useState({});
+  const pillRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    const active = pill.querySelector(`[data-id="${activeId}"]`);
+    if (!active) return;
+
+    const pr = pill.getBoundingClientRect();
+    const ar = active.getBoundingClientRect();
+
+    setStyle({
+      left: ar.left - pr.left,
+      top: ar.top - pr.top,
+      width: ar.width,
+      height: ar.height,
+    });
+  }, [activeId]);
+
+  return (
+    <ul
+      ref={pillRef}
+      role="menubar"
+      className="hidden md:flex items-center gap-0 p-1 rounded-full border border-slate-900/[0.06] bg-white/80 backdrop-blur-md relative"
+    >
+      {/* Sliding red pill */}
+      <li
+        aria-hidden="true"
+        className="absolute rounded-full bg-[#E63946] transition-all duration-[380ms] ease-[cubic-bezier(.16,1,.3,1)] pointer-events-none z-0"
+        style={style}
+      />
+
+      {links.map((link) => {
+        const id = link.toLowerCase();
+        return (
+          <li key={link} role="none" className="relative z-10">
+            <a
+              href={`#${id}`}
+              role="menuitem"
+              data-id={id}
+              className={`block px-5 py-2 rounded-full font-bold tracking-widest text-[11px] uppercase transition-colors duration-200 select-none
+                ${activeId === id ? "text-white" : "text-slate-600 hover:text-slate-900"}`}
+            >
+              {link}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/* ─── Animated hamburger icon ─── */
+function Hamburger({ open, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={open ? "Close menu" : "Open menu"}
+      aria-expanded={open}
+      className="md:hidden flex flex-col items-center justify-center w-10 h-10 rounded-xl bg-white border border-slate-900/[0.08] shadow-sm hover:bg-slate-50 transition-all duration-200 gap-[5px] flex-shrink-0"
+    >
+      <span
+        className={`block w-5 h-px bg-slate-800 rounded-full transition-all duration-300 ${open ? "rotate-45 translate-y-[3px]" : ""
+          }`}
+      />
+      <span
+        className={`block w-5 h-px bg-slate-800 rounded-full transition-all duration-300 ${open ? "-rotate-45 -translate-y-[3px]" : ""
+          }`}
+      />
+    </button>
+  );
+}
+
+/* ─── Main Navbar ─── */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [lang, setLang] = useState("en"); // "en" | "es"
   const drawerRef = useRef(null);
 
-  // Scroll threshold
+  /* scroll detection */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Section tracker
+  /* active section via IntersectionObserver */
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id); });
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveSection(e.target.id);
+        });
       },
       { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
     );
@@ -32,164 +110,129 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Body scroll lock
+  /* body scroll lock */
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  // Close drawer on Escape
+  /* Escape key */
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const enrollLabel = lang === "es" ? "Inscribirse" : "Enroll Now";
+  /* close drawer on outside click */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onOutside = (e) => {
+      if (drawerRef.current && !drawerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, [menuOpen]);
 
   return (
     <>
-      {/* ── Main nav bar ── */}
+      {/* ── Navbar ── */}
       <nav
         role="navigation"
         aria-label="Main navigation"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          scrolled
-            ? "bg-[#0B1C3D]/95 backdrop-blur-md border-b border-white/[0.08] py-3 shadow-lg shadow-black/20"
-            : "bg-[#0B1C3D] border-b border-transparent py-5"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500
+          ${scrolled
+            ? "bg-[#EBF3FA]/95 backdrop-blur-lg border-b border-[#E63946]/20 py-2.5 shadow-[0_4px_20px_rgba(15,32,54,0.08)]"
+            : "bg-[#EBF3FA] border-b border-transparent py-4"
+          }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between gap-6">
+        {/* Scrolled glowing gradient indicator line */}
+        <div
+          className={`absolute bottom-0 left-0 right-0 h-px transition-opacity duration-500
+            ${scrolled ? "opacity-100" : "opacity-0"}`}
+          style={{ background: "linear-gradient(90deg,transparent,rgba(230,57,70,0.3),transparent)" }}
+        />
 
-          {/* Brand */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+          {/* Brand Logo Container */}
           <a
             href="#home"
-            className="flex items-center gap-2.5 group relative z-50 select-none outline-none flex-shrink-0"
             aria-label="The Pest Academy — home"
+            className="flex items-center gap-2.5 flex-shrink-0 group"
           >
-            
-            <img
-              src={logo}
-              alt=""
-              aria-hidden="true"
-              className="h-10 w-auto object-contain hidden sm:block"
-            />
+            <div className="relative overflow-hidden   w-32 h-12   ">
+              <img
+                src={logo}
+                alt="The Pest Academy"
+                className="w-full h-full object-contain"
+              />
+            </div>
           </a>
 
-          {/* Desktop pill nav */}
-          <ul
-            className={`hidden md:flex items-center gap-1 p-1 rounded-full border transition-all duration-300 ${
-              scrolled ? "bg-[#040D1A]/60 border-white/[0.1]" : "bg-white/[0.05] border-white/[0.1]"
-            }`}
-            role="menubar"
-          >
-            {links.map((link) => {
-              const id = link.toLowerCase();
-              const isActive = activeSection === id;
-              return (
-                <li key={link} role="none">
-                  <a
-                    href={`#${id}`}
-                    role="menuitem"
-                    className={`relative px-5 py-2 rounded-full font-['Outfit'] font-semibold tracking-wider text-[11px] uppercase transition-all duration-300 block select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-1 focus-visible:ring-offset-transparent ${
-                      isActive
-                        ? "bg-[#E63946] text-white shadow-md shadow-red-600/20"
-                        : "text-slate-300 hover:text-white"
-                    }`}
-                  >
-                    {link}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          {/* Desktop nav pill with sliding indicator */}
+          <NavIndicator activeId={activeSection} />
 
-          {/* Desktop right cluster */}
+          {/* Right actions */}
           <div className="hidden md:flex items-center gap-3 flex-shrink-0">
-            {/* EN / ES toggle */}
-            {/* <button
-              onClick={() => setLang((l) => (l === "en" ? "es" : "en"))}
-              className="flex items-center gap-1.5 bg-white/[0.05] border border-white/[0.1] rounded-full px-3 py-1.5 font-['Outfit'] text-[10px] font-bold text-slate-400 hover:text-white hover:border-white/20 transition-all uppercase tracking-wider"
-              aria-label={`Switch to ${lang === "en" ? "Spanish" : "English"}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full transition-colors ${lang === "es" ? "bg-[#38BDF8]" : "bg-slate-600"}`} />
-              {lang === "en" ? "EN" : "ES"}
-            </button> */}
-
             {/* Enroll CTA */}
             <a
               href="#contact"
-              className="group relative inline-flex items-center justify-center bg-white text-[#0B1C3D] font-['Outfit'] font-bold px-6 py-2.5 rounded-full text-[11px] uppercase tracking-widest overflow-hidden transition-all duration-300 shadow-md hover:shadow-[#E63946]/30 hover:shadow-lg hover:-translate-y-px active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+              className="group relative inline-flex items-center gap-2 bg-[#E63946] hover:bg-[#c0392b] text-white font-semibold text-[11px] uppercase tracking-widest px-5 py-2.5 rounded-full overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95 no-underline shadow-sm"
             >
-              <span className="absolute inset-0 bg-[#E63946] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-              <span className="relative z-10 flex items-center gap-2">
-                {enrollLabel}
-                <svg
-                  className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1"
-                  fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </span>
+              Enroll Now
+              <i className="ti ti-arrow-right text-[13px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </a>
           </div>
 
-          {/* Hamburger */}
-          <button
-            className="md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] z-50 relative gap-[4.5px]"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-drawer"
-          >
-            <span
-              className={`w-4 h-px bg-white transition-all duration-300 ${
-                menuOpen ? "rotate-45 translate-y-[2.5px]" : ""
-              }`}
-            />
-            <span
-              className={`w-4 h-px bg-white transition-all duration-300 ${
-                menuOpen ? "-rotate-45 -translate-y-[2.5px]" : ""
-              }`}
-            />
-          </button>
+          {/* Mobile hamburger icon */}
+          <div className="md:hidden flex items-center gap-2">
+            <Hamburger open={menuOpen} onClick={() => setMenuOpen((o) => !o)} />
+          </div>
         </div>
-
-        {/* Scrolled progress underline */}
-        {scrolled && (
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/20 to-transparent" />
-        )}
       </nav>
 
       {/* ── Mobile overlay ── */}
       <div
-        className={`fixed inset-0 z-40 bg-[#040D1A]/70 backdrop-blur-sm md:hidden transition-opacity duration-400 ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        role="presentation"
+        className={`fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm md:hidden transition-opacity duration-300 ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
         onClick={() => setMenuOpen(false)}
-        aria-hidden="true"
       />
 
       {/* ── Mobile drawer ── */}
-      <div
-        id="mobile-drawer"
+      <aside
         ref={drawerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Navigation menu"
-        className={`fixed top-0 bottom-0 right-0 w-full max-w-[320px] bg-[#0B1C3D] z-40 md:hidden border-l border-white/[0.07] flex flex-col transform transition-transform duration-500 ease-out ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        aria-label="Mobile navigation"
+        className={`fixed top-0 bottom-0 right-0 z-50 w-full max-w-[300px] bg-[#EBF3FA] border-l border-slate-900/[0.08] flex flex-col md:hidden transform transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${menuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
-        {/* Drawer top spacer (clears navbar height) */}
-        <div className="h-[72px] flex-shrink-0 border-b border-white/[0.06] flex items-center px-6">
-          <p className="font-['Outfit'] text-[9px] font-bold text-slate-600 uppercase tracking-widest">Navigation</p>
+        {/* Drawer header */}
+        <div className="h-[68px] flex items-center justify-between px-5 border-b border-slate-900/[0.06]">
+          <div className="flex items-center gap-2.5">
+            <img src={logo} alt="" className="w-8 h-8 object-contain rounded-lg bg-white shadow-sm" />
+            <span className="font-['Syne'] font-extrabold text-[13px] text-slate-900">Pest Academy</span>
+          </div>
+          <button
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+            className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-900/[0.08] flex items-center justify-center text-slate-500 hover:text-slate-800 transition-all shadow-sm"
+          >
+            <i className="ti ti-x text-[15px]" aria-hidden="true" />
+          </button>
         </div>
 
-        {/* Links */}
-        <nav className="flex-1 overflow-y-auto px-6 pt-4 pb-2">
-          {links.map((link) => {
+        {/* Nav section label */}
+        <div className="px-5 pt-5 pb-2">
+          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+            Navigation
+          </span>
+        </div>
+
+        {/* Drawer links */}
+        <nav className="flex-1 overflow-y-auto px-5">
+          {links.map((link, i) => {
             const id = link.toLowerCase();
             const isActive = activeSection === id;
             return (
@@ -197,17 +240,23 @@ export default function Navbar() {
                 key={link}
                 href={`#${id}`}
                 onClick={() => setMenuOpen(false)}
-                className={`flex items-center justify-between py-4 border-b border-white/[0.06] font-['Outfit'] font-semibold text-base uppercase tracking-wide transition-all duration-300 group ${
-                  isActive
+                style={{ transitionDelay: menuOpen ? `${i * 40}ms` : "0ms" }}
+                className={`flex items-center justify-between py-4 border-b border-slate-900/[0.04] text-[13px] font-bold uppercase tracking-wider transition-all duration-300 group ${isActive
                     ? "text-[#E63946] translate-x-1"
-                    : "text-slate-300 hover:text-white"
-                }`}
-              >
-                <span>{link}</span>
-                <span
-                  className={`w-2 h-2 rounded-full bg-[#E63946] transition-transform duration-300 ${
-                    isActive ? "scale-100" : "scale-0 group-hover:scale-75"
+                    : "text-slate-600 hover:text-slate-900"
                   }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-1 h-4 rounded-full transition-all duration-300 ${isActive ? "bg-[#E63946] opacity-100" : "bg-transparent opacity-0 group-hover:opacity-40 group-hover:bg-slate-400"
+                      }`}
+                  />
+                  {link}
+                </div>
+                <i
+                  className={`ti ti-arrow-right text-[14px] transition-all duration-200 ${isActive ? "opacity-100 text-[#E63946]" : "opacity-0 group-hover:opacity-50"
+                    }`}
+                  aria-hidden="true"
                 />
               </a>
             );
@@ -215,29 +264,25 @@ export default function Navbar() {
         </nav>
 
         {/* Drawer footer */}
-        <div className="px-6 pb-8 pt-4 flex flex-col gap-3 border-t border-white/[0.06]">
-          {/* Language toggle in drawer */}
-          <button
-            onClick={() => setLang((l) => (l === "en" ? "es" : "en"))}
-            className="w-full flex items-center justify-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-xl py-2.5 font-['Outfit'] text-[11px] font-bold text-slate-400 hover:text-white transition-all uppercase tracking-wider"
-          >
-            <span className={`w-1.5 h-1.5 rounded-full ${lang === "es" ? "bg-[#38BDF8]" : "bg-slate-600"}`} />
-            {lang === "en" ? "Switch to Español" : "Switch to English"}
-          </button>
-
+        <div className="px-5 pt-4 pb-8 border-t border-slate-900/[0.06] flex flex-col gap-3">
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="w-full bg-[#E63946] hover:bg-red-600 text-white font-['Outfit'] font-bold py-4 rounded-xl text-[11px] uppercase tracking-widest text-center transition-all duration-200 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+            className="w-full bg-[#E63946] hover:bg-[#c0392b] text-white font-semibold text-[11px] uppercase tracking-widest py-4 rounded-xl text-center transition-all duration-200 active:scale-[0.98] no-underline flex items-center justify-center gap-2 shadow-sm"
           >
-            {enrollLabel}
+            Enroll Now
+            <i className="ti ti-arrow-right text-[13px]" aria-hidden="true" />
           </a>
-
-          <p className="text-center font-['Outfit'] text-[10px] text-slate-600 italic">
-            Hablamos Español · We speak English
+          <p className="text-center text-[10px] text-slate-400 font-medium italic">
+            Professional Pest Management Education
           </p>
         </div>
-      </div>
+      </aside>
+
+      {/* Keyframes */}
+      <style>{`
+        .no-underline { text-decoration: none; }
+      `}</style>
     </>
   );
 }

@@ -1,88 +1,142 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 
 const services = [
   {
     id: "license",
     num: "01",
     icon: (
-      <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
     title: "License Prep",
-    titleEs: "Prep de Licencia",
     tag: "Active Track",
-    tagEs: "Disponible Ahora",
-    accentColor: "#38BDF8",
-    description: "Comprehensive, bilingual exam prep designed to help you pass your state pest management licensing exam on the first try.",
-    descriptionEs: "Preparación bilingüe para que pases tu examen estatal a la primera.",
+    accentColor: "#0284c7",
+    description: "Comprehensive bilingual exam prep designed to help you pass your state pest management licensing exam on the first try.",
     features: [
-      { label: "State-specific content", labelEs: "Contenido por estado", icon: "🗺️" },
-      { label: "Immersive practice exams", labelEs: "Exámenes de práctica", icon: "📝" },
-      { label: "En Español available", labelEs: "Disponible en Español", icon: "🌐" },
+      {
+        label: "State-specific content",
+        icon: (
+          <svg className="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        )
+      },
+      {
+        label: "Immersive practice exams",
+        icon: (
+          <svg className="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+          </svg>
+        )
+      },
+      {
+        label: "English & Spanish support",
+        icon: (
+          <svg className="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 0A18.015 18.015 0 0110 14.582M10 14.582c-.51.51-1.07.933-1.652 1.259M10 14.582c.51.51 1.07.933 1.652 1.259M19 21l-3-3m0 0l3-3m-3 3h12" />
+          </svg>
+        )
+      },
     ],
     comingSoon: false,
-    stat: { value: "94%", label: "Pass rate", labelEs: "Tasa de aprobación" },
+    stat: { value: "94%", label: "Pass rate" },
   },
   {
     id: "ce",
     num: "02",
     icon: (
-      <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
       </svg>
     ),
     title: "Continuing Education",
-    titleEs: "Educación Continua",
     tag: "Active Track",
-    tagEs: "Disponible Ahora",
     accentColor: "#E63946",
-    description: "Stay current with industry-approved CE credits to maintain your license and stay ahead of evolving regulations and application techniques.",
-    descriptionEs: "Mantente actualizado con créditos CE aprobados por la industria.",
+    description: "Stay current with industry-approved CE credits to maintain your license and stay ahead of evolving regulations.",
     features: [
-      { label: "Approved CE credits", labelEs: "Créditos CE aprobados", icon: "✅" },
-      { label: "Flexible online scheduling", labelEs: "Horario flexible online", icon: "🗓️" },
-      { label: "Track your compliance", labelEs: "Rastrea tu cumplimiento", icon: "📊" },
+      {
+        label: "Approved CE credits",
+        icon: (
+          <svg className="w-4 h-4 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        )
+      },
+      {
+        label: "Flexible online scheduling",
+        icon: (
+          <svg className="w-4 h-4 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        )
+      },
+      {
+        label: "Track your compliance",
+        icon: (
+          <svg className="w-4 h-4 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        )
+      },
     ],
     comingSoon: false,
-    stat: { value: "200+", label: "CE hours available", labelEs: "Horas CE disponibles" },
+    stat: { value: "200+", label: "CE hours available" },
   },
   {
     id: "tracking",
     num: "03",
     icon: (
-      <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
       </svg>
     ),
-    title: "CE Compliance Tracking",
-    titleEs: "Seguimiento de Cumplimiento",
+    title: "Compliance Tracking",
     tag: "Coming Soon",
-    tagEs: "Próximamente",
-    accentColor: "#a78bfa",
-    description: "Auto-calculate earned credits and receive smart alerts before critical state credential renewal windows. Set and forget compliance.",
-    descriptionEs: "Calcula automáticamente créditos y recibe alertas antes de renovaciones.",
+    accentColor: "#7c3aed",
+    description: "Auto-calculate earned credits and receive smart alerts before critical state credential renewal windows.",
     features: [
-      { label: "Auto credit auditing", labelEs: "Auditoría automática", icon: "🤖" },
-      { label: "Renewal countdown alerts", labelEs: "Alertas de renovación", icon: "🔔" },
-      { label: "Digital certificate vault", labelEs: "Bóveda de certificados", icon: "🏦" },
+      {
+        label: "Auto credit auditing",
+        icon: (
+          <svg className="w-4 h-4 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        )
+      },
+      {
+        label: "Renewal countdowns",
+        icon: (
+          <svg className="w-4 h-4 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+        )
+      },
+      {
+        label: "Digital credential vault",
+        icon: (
+          <svg className="w-4 h-4 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M8 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-2m-4-1v8m0 0l3-3m-3 3L9 8m-5 5h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293h3.172a1 1 0 00.707-.293l2.414-2.414a1 1 0 01.707-.293H20" />
+          </svg>
+        )
+      },
     ],
     comingSoon: true,
-    stat: { value: "∞", label: "Peace of mind", labelEs: "Tranquilidad total" },
+    stat: { value: "Automated", label: "Peace of mind" },
   },
 ];
 
 export default function Services() {
   const [activeCard, setActiveCard] = useState(null);
-  const [bilingual, setBilingual] = useState(false);
   const [hoveredFeature, setHoveredFeature] = useState(null);
   const [notifyEmail, setNotifyEmail] = useState("");
   const [notified, setNotified] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
+
   const sectionRef = useRef(null);
 
   const handleMouseMove = (e) => {
-    if (!sectionRef.current) return;
+    if (window.innerWidth < 768 || !sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
     setMousePos({
       x: ((e.clientX - rect.left) / rect.width) * 100,
@@ -94,7 +148,10 @@ export default function Services() {
     e.preventDefault();
     if (notifyEmail.trim()) {
       setNotified(true);
-      setTimeout(() => { setNotified(false); setNotifyEmail(""); }, 3000);
+      setTimeout(() => {
+        setNotified(false);
+        setNotifyEmail("");
+      }, 3000);
     }
   };
 
@@ -103,370 +160,221 @@ export default function Services() {
       id="services"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      style={{
-        position: "relative",
-        background: "#070D1A",
-        color: "#f1f5f9",
-        padding: "6rem 0 7rem",
-        overflow: "hidden",
-        fontFamily: "'Outfit', sans-serif",
-      }}
+      className="relative overflow-hidden bg-slate-100 py-24 text-slate-800 font-sans"
     >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
-        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-        @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
-        @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        @keyframes pulseGlow { 0%,100%{opacity:0.6} 50%{opacity:1} }
-      `}</style>
+      {/* Precision Dynamic Lighting Overlay */}
+      <div
+        className="pointer-events-none absolute h-[700px] w-[700px] rounded-full transition-opacity duration-300 pointer-events-none mix-blend-multiply"
+        style={{
+          left: `${mousePos.x}%`,
+          top: `${mousePos.y}%`,
+          transform: "translate(-50%, -50%)",
+          background: "radial-gradient(circle, rgba(15, 23, 42, 0.015) 0%, transparent 70%)",
+        }}
+      />
 
-      {/* Ambient cursor glow */}
-      <div style={{
-        position: "absolute",
-        width: 600,
-        height: 600,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(56,189,248,0.04) 0%, transparent 70%)",
-        left: `${mousePos.x}%`,
-        top: `${mousePos.y}%`,
-        transform: "translate(-50%, -50%)",
-        pointerEvents: "none",
-        transition: "left 0.4s ease, top 0.4s ease",
-      }} />
+      {/* Modern Minimal Grid Backing */}
+      <div className="absolute inset-0 opacity-[0.015] bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:3rem_3rem]" />
 
-      {/* Top separator line */}
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 1, background: "linear-gradient(90deg, transparent, rgba(56,189,248,0.2), transparent)" }} />
-
-      {/* Decorative hex grid */}
-      <div style={{
-        position: "absolute", inset: 0, opacity: 0.025, pointerEvents: "none",
-        backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-        backgroundSize: "32px 32px",
-      }} />
-
-      <div style={{ maxWidth: 1260, margin: "0 auto", padding: "0 2rem", position: "relative", zIndex: 10 }}>
-
-        {/* ── SECTION HEADER ── */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: "5rem", gap: "1.25rem" }}>
-
-          {/* pill badge row */}
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 999, background: "rgba(56,189,248,0.07)", border: "1px solid rgba(56,189,248,0.2)" }}>
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#E63946", animation: "pulseGlow 2s ease infinite" }} />
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#38BDF8" }}>
-                What We Offer
-              </span>
-            </div>
-            {/* bilingual toggle */}
-            <button
-              onClick={() => setBilingual(b => !b)}
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 6,
-                padding: "6px 14px", borderRadius: 999,
-                background: bilingual ? "rgba(230,57,70,0.1)" : "rgba(255,255,255,0.04)",
-                border: `1px solid ${bilingual ? "rgba(230,57,70,0.4)" : "rgba(255,255,255,0.1)"}`,
-                color: bilingual ? "#E63946" : "#64748b",
-                fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
-                cursor: "pointer", transition: "all 0.25s", fontFamily: "'Outfit', sans-serif",
-              }}
-            >
-              🌐 {bilingual ? "EN / ES ✓" : "Toggle Español"}
-            </button>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+        
+        {/* Header Section */}
+        <div className="mx-auto mb-20 flex max-w-3xl flex-col items-center text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 shadow-[0_2px_6px_rgba(0,0,0,0.02)]">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Our Curriculum Ecosystem
+            </span>
           </div>
 
-          <h2 style={{
-            fontSize: "clamp(2.4rem, 4.5vw, 4rem)",
-            fontWeight: 900,
-            color: "#fff",
-            letterSpacing: "-0.025em",
-            lineHeight: 1.1,
-            margin: 0,
-          }}>
-            {bilingual ? "Ecosistema de" : "Comprehensive"}{" "}
-            <span style={{
-              background: "linear-gradient(90deg, #38BDF8, #fff, #38BDF8)",
-              backgroundSize: "200% auto",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              animation: "shimmer 4s linear infinite",
-            }}>
-              {bilingual ? "Entrenamiento" : "Training"}
-            </span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Professional Development{" "}
+            <span className="text-[#E63946] block sm:inline">Frameworks</span>
           </h2>
 
-          <p style={{ fontSize: "1.05rem", color: "#64748b", lineHeight: 1.75, maxWidth: 560, margin: 0 }}>
-            {bilingual
-              ? "Todo lo que un profesional de control de plagas necesita para obtener su licencia y mantenerse al día."
-              : "Everything an aspiring or veteran pest management professional needs to license up and stay compliant."}
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-500">
+            Tailored programs crafted for aspiring field operators and experienced technicians to obtain licenses and manage complex compliance parameters.
           </p>
         </div>
 
-        {/* ── SERVICE CARDS ── */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.5rem" }}>
-          {services.map((svc, idx) => {
+        {/* Services Structural Grid */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {services.map((svc) => {
             const isActive = activeCard === svc.id;
+
             return (
               <div
                 key={svc.id}
                 onClick={() => setActiveCard(isActive ? null : svc.id)}
-                style={{
-                  position: "relative",
-                  background: isActive
-                    ? `linear-gradient(145deg, rgba(${svc.accentColor === "#38BDF8" ? "56,189,248" : svc.accentColor === "#E63946" ? "230,57,70" : "167,139,250"},0.08) 0%, rgba(15,23,42,0.95) 60%)`
-                    : "rgba(13, 20, 38, 0.8)",
-                  border: `1px solid ${isActive ? svc.accentColor + "50" : "rgba(255,255,255,0.06)"}`,
-                  borderRadius: 20,
-                  padding: "2rem",
-                  cursor: "pointer",
-                  transition: "all 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
-                  transform: isActive ? "translateY(-6px)" : "translateY(0)",
-                  boxShadow: isActive
-                    ? `0 20px 60px rgba(0,0,0,0.4), 0 0 40px ${svc.accentColor}15`
-                    : "0 4px 20px rgba(0,0,0,0.2)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "1.25rem",
-                  animation: `fadeIn 0.5s ease ${idx * 0.12}s both`,
-                  overflow: "hidden",
-                }}
-                onMouseEnter={e => {
-                  if (!isActive) {
-                    e.currentTarget.style.border = `1px solid ${svc.accentColor}30`;
-                    e.currentTarget.style.transform = "translateY(-3px)";
-                  }
-                }}
-                onMouseLeave={e => {
-                  if (!isActive) {
-                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.06)";
-                    e.currentTarget.style.transform = "translateY(0)";
-                  }
-                }}
+                className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-300 bg-white/80 backdrop-blur-md
+                ${
+                  isActive
+                    ? "translate-y-[-4px] border-slate-300 shadow-[0_16px_36px_rgba(15,23,42,0.05)] bg-white"
+                    : "border-slate-200/80 hover:-translate-y-1 hover:border-slate-300 shadow-sm hover:shadow-md"
+                }`}
               >
-                {/* Top accent line */}
-                <div style={{
-                  position: "absolute", top: 0, left: 0, right: 0, height: 2,
-                  background: `linear-gradient(90deg, transparent, ${svc.accentColor}, transparent)`,
-                  opacity: isActive ? 1 : 0,
-                  transition: "opacity 0.3s",
-                }} />
+                {/* Dynamic Card Top Accent Edge */}
+                <div
+                  className="absolute left-0 top-0 h-[3px] w-full opacity-70 group-hover:opacity-100 transition-opacity"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${svc.accentColor}, transparent)`,
+                  }}
+                />
 
-                {/* Card header */}
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
-                  <div style={{
-                    width: 48, height: 48, borderRadius: 14,
-                    background: `${svc.accentColor}12`,
-                    border: `1.5px solid ${svc.accentColor}25`,
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    color: svc.accentColor,
-                    transition: "all 0.3s",
-                    transform: isActive ? "scale(1.08)" : "scale(1)",
-                    flexShrink: 0,
-                  }}>
+                {/* Card Contextual Header */}
+                <div className="relative z-10 flex items-start justify-between">
+                  <div
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      background: `${svc.accentColor}0a`,
+                      borderColor: `${svc.accentColor}18`,
+                      color: svc.accentColor,
+                    }}
+                  >
                     {svc.icon}
                   </div>
 
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
-                    {/* Serial number */}
-                    <span style={{
-                      fontFamily: "'DM Mono', monospace",
-                      fontSize: 11, fontWeight: 500,
-                      color: "rgba(255,255,255,0.15)",
-                      letterSpacing: "0.1em",
-                    }}>{svc.num}</span>
-                    {/* Status badge */}
-                    <span style={{
-                      fontSize: 9, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
-                      padding: "4px 10px", borderRadius: 999,
-                      background: svc.comingSoon ? "rgba(167,139,250,0.1)" : `${svc.accentColor}12`,
-                      border: `1px solid ${svc.comingSoon ? "rgba(167,139,250,0.3)" : svc.accentColor + "30"}`,
-                      color: svc.comingSoon ? "#a78bfa" : svc.accentColor,
-                    }}>
-                      {bilingual ? svc.tagEs : svc.tag}
+                  <div className="flex flex-col items-end gap-1.5">
+                    <span className="text-xs font-bold tracking-widest text-slate-300 font-mono">
+                      {svc.num}
                     </span>
-                  </div>
-                </div>
-
-                {/* Title block */}
-                <div>
-                  <h3 style={{ fontSize: "1.35rem", fontWeight: 800, color: "#fff", margin: "0 0 4px", letterSpacing: "-0.01em" }}>
-                    {bilingual ? svc.titleEs : svc.title}
-                  </h3>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={{ width: 4, height: 4, borderRadius: "50%", background: svc.accentColor, flexShrink: 0 }} />
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.1em" }}>
-                      {bilingual ? svc.title : svc.titleEs}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p style={{ fontSize: 13, color: "#64748b", lineHeight: 1.7, margin: 0 }}>
-                  {bilingual ? svc.descriptionEs : svc.description}
-                </p>
-
-                {/* Stat highlight */}
-                <div style={{
-                  display: "flex", alignItems: "center", gap: 12,
-                  padding: "12px 16px", borderRadius: 12,
-                  background: `${svc.accentColor}08`,
-                  border: `1px solid ${svc.accentColor}15`,
-                }}>
-                  <span style={{
-                    fontFamily: "'DM Mono', monospace",
-                    fontSize: "1.6rem", fontWeight: 500,
-                    color: svc.accentColor, lineHeight: 1,
-                  }}>
-                    {svc.stat.value}
-                  </span>
-                  <span style={{ fontSize: 11, color: "#475569", fontWeight: 600, lineHeight: 1.4 }}>
-                    {bilingual ? svc.stat.labelEs : svc.stat.label}
-                  </span>
-                </div>
-
-                {/* Feature list */}
-                <div style={{ display: "flex", flexDirection: "column", gap: 8, paddingTop: "0.75rem", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-                  {svc.features.map((f, fi) => (
-                    <div
-                      key={fi}
-                      onMouseEnter={() => setHoveredFeature(`${svc.id}-${fi}`)}
-                      onMouseLeave={() => setHoveredFeature(null)}
+                    <span
+                      className="rounded-md border px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase"
                       style={{
-                        display: "flex", alignItems: "center", gap: 10,
-                        padding: "7px 10px", borderRadius: 8,
-                        background: hoveredFeature === `${svc.id}-${fi}` ? `${svc.accentColor}08` : "transparent",
-                        transition: "background 0.2s",
-                        cursor: "default",
+                        background: `${svc.accentColor}0a`,
+                        borderColor: `${svc.accentColor}18`,
+                        color: svc.accentColor,
                       }}
                     >
-                      <span style={{ fontSize: 14 }}>{f.icon}</span>
-                      <span style={{
-                        fontSize: 12, fontWeight: 600,
-                        color: hoveredFeature === `${svc.id}-${fi}` ? "#e2e8f0" : "#64748b",
-                        transition: "color 0.2s",
-                      }}>
-                        {bilingual ? f.labelEs : f.label}
-                      </span>
-                    </div>
-                  ))}
+                      {svc.tag}
+                    </span>
+                  </div>
                 </div>
 
-                {/* CTA / Notify */}
-                <div style={{ marginTop: "auto", paddingTop: "0.5rem" }}>
+                {/* Main Content Node */}
+                <div className="relative z-10 mt-6">
+                  <h3 className="mb-2 text-lg font-bold tracking-tight text-slate-900">
+                    {svc.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-500 font-normal">
+                    {svc.description}
+                  </p>
+                </div>
+
+                {/* Dynamic Statistical Preview Box */}
+                <div
+                  className="relative z-10 mt-5 flex items-center gap-3.5 rounded-xl border p-3.5 transition-colors"
+                  style={{
+                    background: `${svc.accentColor}03`,
+                    borderColor: `${svc.accentColor}10`,
+                  }}
+                >
+                  <span className="text-2xl font-bold tracking-tight" style={{ color: svc.accentColor }}>
+                    {svc.stat.value}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {svc.stat.label}
+                  </span>
+                </div>
+
+                {/* Features Checklist Grid */}
+                <div className="relative z-10 mt-5 flex flex-col gap-1 border-t border-slate-100 pt-4">
+                  {svc.features.map((f, fi) => {
+                    const featureKey = `${svc.id}-${fi}`;
+                    const isHovered = hoveredFeature === featureKey;
+                    return (
+                      <div
+                        key={fi}
+                        onMouseEnter={() => setHoveredFeature(featureKey)}
+                        onMouseLeave={() => setHoveredFeature(null)}
+                        className={`flex items-center gap-3 rounded-lg px-2 py-2 transition-colors duration-150 ${
+                          isHovered ? "bg-slate-50" : ""
+                        }`}
+                      >
+                        <div className="flex-shrink-0">{f.icon}</div>
+                        <span className={`text-xs font-medium transition-colors duration-150 ${
+                          isHovered ? "text-slate-900" : "text-slate-600"
+                        }`}>
+                          {f.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Program Dynamic Call To Action Block */}
+                <div className="relative z-10 mt-6 pt-2">
                   {!svc.comingSoon ? (
                     <a
                       href="#contact"
-                      onClick={e => e.stopPropagation()}
-                      style={{
-                        display: "inline-flex", alignItems: "center", gap: 7,
-                        fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
-                        color: svc.accentColor, textDecoration: "none",
-                        padding: "9px 0",
-                        borderBottom: `2px solid ${svc.accentColor}30`,
-                        transition: "border-color 0.2s, gap 0.2s",
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.gap = "12px"; e.currentTarget.style.borderBottomColor = svc.accentColor; }}
-                      onMouseLeave={e => { e.currentTarget.style.gap = "7px"; e.currentTarget.style.borderBottomColor = svc.accentColor + "30"; }}
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider transition-all duration-200 group-hover:gap-2"
+                      style={{ color: svc.accentColor }}
                     >
-                      {bilingual ? "Comenzar ahora" : "Get Started"}
-                      <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                      Enroll Now
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
                     </a>
                   ) : (
-                    /* Email notify form for Coming Soon */
-                    <div onClick={e => e.stopPropagation()}>
+                    <div onClick={(e) => e.stopPropagation()}>
                       {!notified ? (
-                        <form
-                          onSubmit={handleNotify}
-                          style={{ display: "flex", gap: 6 }}
-                        >
+                        <form onSubmit={handleNotify} className="flex gap-2 w-full">
                           <input
                             type="email"
+                            required
                             value={notifyEmail}
-                            onChange={e => setNotifyEmail(e.target.value)}
-                            placeholder={bilingual ? "tu@email.com" : "your@email.com"}
-                            style={{
-                              flex: 1, padding: "8px 12px", borderRadius: 8, fontSize: 11,
-                              background: "rgba(255,255,255,0.04)", border: "1px solid rgba(167,139,250,0.2)",
-                              color: "#e2e8f0", outline: "none", fontFamily: "'Outfit', sans-serif",
-                            }}
+                            onChange={(e) => setNotifyEmail(e.target.value)}
+                            placeholder="Get launch updates"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-violet-500/30 focus:bg-white"
                           />
                           <button
                             type="submit"
-                            style={{
-                              padding: "8px 14px", borderRadius: 8, fontSize: 10,
-                              fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
-                              background: "rgba(167,139,250,0.15)", border: "1px solid rgba(167,139,250,0.3)",
-                              color: "#a78bfa", cursor: "pointer", fontFamily: "'Outfit', sans-serif",
-                              transition: "all 0.2s",
-                            }}
-                            onMouseEnter={e => { e.currentTarget.style.background = "#a78bfa"; e.currentTarget.style.color = "#fff"; }}
-                            onMouseLeave={e => { e.currentTarget.style.background = "rgba(167,139,250,0.15)"; e.currentTarget.style.color = "#a78bfa"; }}
+                            className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-slate-800 active:scale-[0.98]"
                           >
-                            {bilingual ? "Avisar" : "Notify"}
+                            Join
                           </button>
                         </form>
                       ) : (
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#22c55e", fontWeight: 600 }}>
-                          <span>✅</span>
-                          {bilingual ? "¡Te avisaremos!" : "You're on the list!"}
+                        <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2 w-full">
+                          <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                          </svg>
+                          Added to early access updates!
                         </div>
                       )}
-                      <p style={{ fontSize: 10, color: "#334155", marginTop: 6, fontWeight: 500 }}>
-                        {bilingual ? "Sé el primero en saberlo" : "Be first to know when it launches"}
-                      </p>
                     </div>
                   )}
-                </div>
-
-                {/* Expanded state indicator */}
-                <div style={{
-                  position: "absolute", bottom: 16, right: 16,
-                  width: 24, height: 24, borderRadius: "50%",
-                  background: isActive ? `${svc.accentColor}20` : "transparent",
-                  border: `1px solid ${isActive ? svc.accentColor + "40" : "rgba(255,255,255,0.08)"}`,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  transition: "all 0.3s",
-                }}>
-                  <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke={isActive ? svc.accentColor : "#334155"} strokeWidth={3}
-                    style={{ transform: isActive ? "rotate(45deg)" : "none", transition: "transform 0.3s" }}>
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* ── BOTTOM TRUST BAR ── */}
-        <div style={{
-          marginTop: "4rem",
-          padding: "1.5rem 2rem",
-          borderRadius: 16,
-          background: "rgba(13,20,38,0.6)",
-          border: "1px solid rgba(255,255,255,0.05)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "3rem",
-          flexWrap: "wrap",
-        }}>
+        {/* Global Structural Metrics Strip */}
+        <div className="mt-16 grid grid-cols-2 gap-y-6 gap-x-4 border border-slate-200 bg-white px-6 py-6 shadow-[0_2px_12px_rgba(0,0,0,0.01)] rounded-xl sm:flex sm:flex-wrap sm:items-center sm:justify-around">
           {[
-            { icon: "🏆", val: "500+", label: bilingual ? "Profesionales certificados" : "Certified professionals" },
-            { icon: "⭐", val: "4.9", label: bilingual ? "Valoración media" : "Average rating" },
-            { icon: "📍", val: "35+", label: bilingual ? "Estados cubiertos" : "States covered" },
-            { icon: "🌐", val: "100%", label: bilingual ? "Contenido bilingüe" : "Bilingual content" },
+            { icon: "🏆", val: "500+", label: "Certified alumni" },
+            { icon: "⭐", val: "4.9 / 5", label: "Student satisfaction" },
+            { icon: "📍", val: "35+", label: "State frameworks" },
+            { icon: "🌐", val: "100%", label: "Bilingual delivery" },
           ].map((t, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ fontSize: 18 }}>{t.icon}</span>
+            <div key={i} className="flex items-center gap-3.5 min-w-[160px] justify-center sm:justify-start">
+              <span className="text-xl filter grayscale contrast-125 group-hover:grayscale-0 transition-all">{t.icon}</span>
               <div>
-                <div style={{ fontFamily: "'DM Mono', monospace", fontSize: "1.1rem", fontWeight: 500, color: "#e2e8f0", lineHeight: 1 }}>{t.val}</div>
-                <div style={{ fontSize: 10, color: "#475569", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", marginTop: 3 }}>{t.label}</div>
+                <div className="text-lg font-bold tracking-tight text-slate-900 leading-none">
+                  {t.val}
+                </div>
+                <div className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  {t.label}
+                </div>
               </div>
-              {i < 3 && <div style={{ width: 1, height: 28, background: "rgba(255,255,255,0.06)", marginLeft: "1.5rem" }} />}
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
